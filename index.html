@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Chocolate Day 🍫</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background: linear-gradient(180deg,#2b1055,#7597de);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+.container{
+  z-index:2;
+  animation: fadeIn 2s ease forwards;
+}
+
+h1{
+  font-size:2.2rem;
+  margin-bottom:10px;
+}
+
+p{
+  font-size:1.1rem;
+  opacity:0.9;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 24px;
+  border:none;
+  border-radius:25px;
+  background:#ff6b6b;
+  color:white;
+  font-size:16px;
+}
+
+.choco{
+  font-size:60px;
+  animation: pulse 1.5s infinite;
+}
+
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:24px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.95)}
+  to{opacity:1; transform:scale(1)}
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-110vh); opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="choco">🍫</div>
+  <h1>Happy Chocolate Day Baby 🤎</h1>
+  <p>
+    Life is sweeter with you,<br>
+    just like chocolate 🍫<br><br>
+    I love you always ❤️
+  </p>
+  <button onclick="start()">Tap for magic ✨</button>
+</div>
+
+<audio id="music">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c9c.mp3">
+</audio>
+
+<script>
+function start(){
+  document.getElementById("music").play();
+  setInterval(createHeart,500);
+}
+
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText=Math.random()>0.5?"❤️":"🍫";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+</script>
+
+</body>
+</html>
